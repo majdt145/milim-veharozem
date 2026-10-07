@@ -421,9 +421,9 @@ def build():
     if os.path.isdir(os.path.join(SRC, "assets")):
         shutil.copytree(os.path.join(SRC, "assets"), os.path.join(DIST, "assets"))
     # crawlers and browsers still request /favicon.ico at the root directly.
-    # mark.ico = the logo's heart + child only (no text — unreadable at 16–48px),
+    # brand.ico = the logo's heart + child only, circle-safe (tools/make_favicon.py),
     # sizes 16/32/48; Google Search wants icons in multiples of 48px.
-    ico = os.path.join(SRC, "assets", "icons", "mark.ico")
+    ico = os.path.join(SRC, "assets", "icons", "brand.ico")
     if os.path.exists(ico):
         shutil.copyfile(ico, os.path.join(DIST, "favicon.ico"))
 
