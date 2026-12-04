@@ -37,7 +37,66 @@
     initCarousels();
     initForms();
     initNav();
+    initOfferPop();
   });
+
+  /* ===== combined-assessment offer pop-up (homepage only). Opens 4 s after
+     load, at most once per 7 days per browser; waits for the cookie banner to be
+     closed first. It is moved to <body> so it sits outside .aw-page (the a11y
+     filters would break position:fixed). Esc, the ✕ and the backdrop close it;
+     Tab stays inside while open; focus goes back where it was. */
+  function initOfferPop() {
+    try {
+      var pop = document.getElementById("ca-pop");
+      if (!pop) return;
+      var KEY = "mv-offer-pop", WEEK = 7 * 24 * 60 * 60 * 1000;
+      var last = 0;
+      try { last = +localStorage.getItem(KEY) || 0; } catch (e) { return; /* no storage → never nag */ }
+      if (Date.now() - last < WEEK) return;
+      document.body.appendChild(pop);
+      var sheet = pop.querySelector(".ca-pop-sheet");
+      var page = document.querySelector(".aw-page");
+      var back = null;
+
+      function focusables() {
+        return [].slice.call(sheet.querySelectorAll("a[href],button")).filter(function (el) { return el.offsetParent !== null; });
+      }
+      function onKey(e) {
+        if (e.key === "Escape") { e.preventDefault(); close(); return; }
+        if (e.key !== "Tab") return;
+        var f = focusables(); if (!f.length) return;
+        var first = f[0], lastEl = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === sheet)) { e.preventDefault(); lastEl.focus(); }
+        else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+      }
+      function open() {
+        if (!pop.hidden) return;
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+        back = document.activeElement;
+        pop.hidden = false;
+        document.documentElement.style.overflow = "hidden";
+        if (page) page.setAttribute("inert", "");
+        sheet.focus();
+        document.addEventListener("keydown", onKey);
+      }
+      function close() {
+        pop.hidden = true;
+        document.documentElement.style.overflow = "";
+        if (page) page.removeAttribute("inert");
+        document.removeEventListener("keydown", onKey);
+        if (back && back.focus && document.contains(back)) back.focus();
+      }
+      [].slice.call(pop.querySelectorAll("[data-ca-close]")).forEach(function (el) { el.addEventListener("click", close); });
+
+      setTimeout(function () {
+        var banner = document.getElementById("ck-banner");
+        var accept = document.getElementById("ck-accept");
+        if (banner && !banner.hidden && accept) {
+          accept.addEventListener("click", function () { setTimeout(open, 4000); }, { once: true });
+        } else { open(); }
+      }, 4000);
+    } catch (e) { /* pop-up off; the page works without it */ }
+  }
 
   /* ===== scroll-aware header: transparent ONLY at rest, solid the instant you
      scroll — so the nav never overlaps the hero text sliding underneath. The
