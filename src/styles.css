@@ -2856,14 +2856,13 @@ a.pill:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:860px){.svd-grid{grid-template-columns:1fr}.svd-side{position:static}}
 @media(max-width:700px){.svd{padding:30px 0 10px}.svd-block{padding:20px 18px}.svd-block p{font-size:16px}}
 
-/* ===== Combined assessment offer (combined-assessment.html) =====
-   Built from the site's own pieces: the homepage hero (phero-puzzle, confetti,
-   rv-chip), the workshops' taped paper (ws-flyer + ws-tape) and the homepage
-   puzzle tiles (piece-tile). This block only lays them out and JOINS the three
-   pieces (the package is combined). Scoped under .ca-* so it can move into a popup. */
-.ca-hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);padding:40px 22px 46px}
+/* ===== Educational-accommodations package (combined-assessment.html, 2026-12-18) =====
+   Mostafa's page in the site's own pieces: the homepage hero (phero-puzzle, confetti),
+   the workshops' taped paper (ws-flyer + ws-tape, ws-sheet form), puzzle pieces
+   (piece-tile), the homepage route (journey / jstep) and the trust chip (rv-chip).
+   This block only lays them out. Page-only rules are scoped under .pk-*. */
+.ca-hero .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);padding:40px 22px 46px}   /* the Arabic price + both buttons need one row */
 .ca-hero h1{text-wrap:balance}
-.ca-hero .rv-trust{margin:10px 0 12px}
 .ca-hero .lead{margin:14px 0 22px}
 .ca-buy{display:flex;align-items:center;flex-wrap:wrap;gap:18px 26px}
 .ca-price{--rot:-2deg;display:inline-flex;flex-direction:column;padding:18px 24px 12px;line-height:1.25;
@@ -2871,56 +2870,110 @@ a.pill:hover{text-decoration:underline;text-underline-offset:3px}
 .ca-price .ws-tape{width:78px;height:24px;top:-10px}
 .ca-price-name{font-size:14px;font-weight:700;color:#4a3d43}
 .ca-price-sum{font-size:30px;font-weight:900;color:var(--teal-d)}
-.ca-photo{--rot:2.2deg;padding:12px 12px 34px;justify-self:center;width:min(330px,100%);
+.pk-price-note{font-size:12.5px;font-weight:600;color:#4a3d43}
+.pk-wa-ic,.pk-mail-ic{width:19px;height:19px;flex:none}
+.pk-wa-ic{fill:currentColor}
+.pk-mail-ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+/* his video as a taped print; its height follows the screen so the hero fits */
+.pk-video{--rot:2deg;justify-self:center;width:min(280px,calc(60vh * .5625 + 20px),100%);padding:10px 10px 26px;
           box-shadow:9px 12px 26px rgba(52,40,47,.14)}
-.ca-photo img{width:100%;height:clamp(280px,30vw,380px);object-fit:cover;object-position:50% 52%;border-radius:3px}
-.ca-photo .ws-tape{inset-inline-start:50%;margin-inline-start:-52px}
+.pk-video .ws-tape{inset-inline-start:50%;margin-inline-start:-52px;z-index:2}
+.pk-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:3px}
 
-.ca-pack{padding:56px 0 72px}
-.ca-pack .sec-head{margin-bottom:14px}
-.ca-puzzle{--w:280px;display:flex;justify-content:center}
-.ca-part{width:var(--w);flex:none}
-.ca-part+.ca-part{margin-inline-start:calc(var(--w) * -.4)}   /* body edge meets body edge: tab sits in the hole */
-.ca-puzzle .piece-tile:hover{transform:none}
-.ca-puzzle .ca-col{display:none}
-.ca-puzzle .pc{padding:0 22%}
-.ca-puzzle .pc b{font-size:15.5px}
-.ca-part p{padding:0 24%;text-align:center;font-size:15px;color:#4a3d43;line-height:1.55}
-.ca-result{--rot:-1.2deg;max-width:600px;margin:46px auto 0;display:grid;grid-template-columns:auto 1fr;column-gap:22px;
-           align-items:center;box-shadow:9px 12px 26px rgba(52,40,47,.14)}
-.ca-result .ws-ic{grid-row:1 / span 2;margin:0}
-.ca-result p{font-size:16px}
+/* insurance note: taped across the seam between the hero and the next section */
+.pk-refund-wrap{max-width:780px;position:relative;z-index:3;margin:-44px auto 50px}
+.pk-refund{--rot:-.8deg;display:flex;align-items:center;gap:16px;padding:22px 24px;font-weight:700;font-size:16px;line-height:1.55;
+           box-shadow:6px 9px 20px rgba(52,40,47,.12)}
+.pk-refund .ws-ic{margin:0;flex:none}
+
+/* what's included: six papers, each with a puzzle piece */
+.pk-inc-sec{padding:0 0 62px}
+.pk-inc-sec .sec-head,.pk-steps .sec-head,.pk-faq-sec .sec-head{margin-bottom:30px}
+.pk-inc{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;max-width:960px;margin:0 auto}
+.pk-inc li{display:flex;align-items:center;gap:14px;padding:16px 18px 16px 14px;font-weight:700;font-size:16px;line-height:1.45;
+           box-shadow:6px 9px 20px rgba(52,40,47,.11)}
+.pk-inc li:nth-child(odd){--rot:-1.1deg}
+.pk-inc li:nth-child(even){--rot:1deg}
+.pk-pc{width:66px;flex:none}
+.pk-pc .pc{padding:0}
+.pk-pc .ico{width:24px;height:24px;margin:0}
+.pk-inc .piece-tile:hover{transform:none}
+.pk-who{text-align:center;margin-top:30px}
+.pk-who .rv-chip{font-size:14.5px;padding:8px 16px;background:#fff}
+
+/* the questionnaire: the workshops' taped sheet; answers are chips */
+.pk-form-sec .wrap{max-width:780px}
+.pk-form{display:grid;gap:16px;padding:40px 30px 28px}
+.pk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.pk-fields>div{min-width:0}
+.pk-wide{grid-column:1 / -1}
+.pk-q{border:1.5px solid #eadcce;border-radius:14px;padding:10px 16px 14px;margin:0;min-width:0}
+.pk-q legend{font-weight:800;font-size:15px;padding:0 6px;line-height:1.45}
+.pk-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.form .pk-opt{display:inline-flex;align-items:center;gap:8px;margin:0;max-width:100%;font-weight:600;font-size:14.5px;line-height:1.3;
+              background:var(--cream);border:1.5px solid transparent;border-radius:999px;padding:7px 14px 7px 12px;min-height:40px;cursor:pointer}
+.form .pk-opt input{width:18px;height:18px;margin:0;padding:0;flex:none;accent-color:var(--teal-d)}
+.form .pk-opt:has(input:checked){background:#d9f3ef;border-color:var(--teal-d);color:#00574c}
+.form .pk-opt:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.form .pk-sub{margin-top:10px}
+.form .pk-q input[type=text]{margin-bottom:0}
+.pk-form textarea{margin-bottom:0}
+.pk-hp{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}   /* honeypot: hidden by size, not offset (RTL) */
+.form .pk-consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.55;margin:0}
+.form .pk-consent input{width:20px;height:20px;margin:3px 0 0;padding:0;flex:none;accent-color:var(--teal-d)}
+.pk-consent a{color:var(--teal-d);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.pk-form .micro{font-size:14px;text-align:start;margin:0}
+.pk-err{color:var(--burgundy);font-weight:800}
+.pk-send{display:flex;flex-wrap:wrap;gap:12px}
+.pk-send .btn{flex:1 1 220px;justify-content:center}
+.pk-form .done{color:var(--teal-d);font-weight:800}
+.pk-form .err[data-err]{color:var(--burgundy);font-weight:800}
+
+/* how it goes: the homepage route, four stops */
+.pk-journey{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pk-journey::before{inset-inline:12.5%}
+
+/* questions: taped papers that open */
+.pk-faq{display:grid;gap:18px;max-width:780px;margin:0 auto}
+.pk-faq details{padding:0;box-shadow:5px 8px 18px rgba(52,40,47,.11)}
+.pk-faq details:nth-child(odd){--rot:-.6deg}
+.pk-faq details:nth-child(even){--rot:.6deg}
+.pk-faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+                padding:14px 20px;min-height:54px;font-weight:800;font-size:16.5px;line-height:1.4}
+.pk-faq summary::-webkit-details-marker{display:none}
+.pk-faq summary::after{content:"+";font-size:26px;font-weight:700;color:var(--teal-d);line-height:1;flex:none}
+.pk-faq details[open] summary::after{content:"\2212"}
+.pk-faq summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pk-faq details p{padding:0 20px 18px}
+
+.pk-disc{padding:26px 0 40px}
+.pk-disc ul{max-width:780px;margin:0 auto;padding-inline-start:20px;color:var(--muted);font-size:14px;line-height:1.8}
 
 /* short laptop screens (1280x585): price + both buttons on the first screen */
 @media(min-width:901px) and (max-height:740px){
   .ca-hero .wrap{padding:22px 22px 30px}
   .ca-hero h1{font-size:clamp(30px,3.4vw,44px)}
   .ca-hero .lead{font-size:16.5px;margin:10px 0 16px;max-width:54ch}
-  .ca-photo img{height:clamp(250px,56vh,350px)}
 }
 @media(max-width:900px){
   .ca-hero .wrap{grid-template-columns:minmax(0,1fr)}   /* re-assert the site's 1-col hero over the rule above */
   .ca-hero .cf-bar,.ca-hero .confetti i:nth-child(1),.ca-hero .confetti i:nth-child(3){display:none}
   .ca-buy{justify-content:center}
-  .ca-hero .rv-trust{justify-content:center}
-  .ca-photo{width:min(300px,86%);margin-top:12px}
-  .ca-photo img{height:230px}
+  .pk-video{width:min(250px,72%);margin-top:8px}
+  .pk-inc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pk-journey{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}   /* re-assert over the 4-stop rule */
+  .pk-journey::before{display:none}
+}
+@media(max-width:700px){.pk-journey{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .pk-inc{grid-template-columns:minmax(0,1fr);gap:18px}
+  .pk-fields{grid-template-columns:minmax(0,1fr)}
+  .pk-form{padding:34px 16px 22px}
+  .pk-refund{padding:18px 16px;font-size:15px;gap:12px}
+  .pk-faq summary{font-size:15.5px;padding:12px 16px}
+  .pk-faq details p{padding:0 16px 16px}
 }
 @media(max-width:520px){.ca-buy .btn{white-space:normal;text-align:center;justify-content:center}}
-/* phones: the pieces join top-to-bottom (the .ca-col shapes), text beside each */
-@media(max-width:700px){
-  .ca-puzzle{--w:150px;flex-direction:column;max-width:420px;margin:0 auto}
-  .ca-part{width:auto;display:flex;align-items:center}
-  .ca-part+.ca-part{margin-inline-start:0;margin-top:calc(var(--w) * -.4)}
-  .ca-part .piece-tile{width:var(--w);flex:none}
-  .ca-puzzle .ca-row{display:none}
-  .ca-puzzle .ca-col{display:block}
-  .ca-puzzle .pc .ico{width:24px;height:24px;margin-bottom:3px}
-  .ca-puzzle .pc b{font-size:12.5px}
-  .ca-part p{padding:0;margin-inline-start:calc(var(--w) * -.2 + 14px);text-align:start;font-size:14px}
-  .ca-result{grid-template-columns:1fr;text-align:center}
-  .ca-result .ws-ic{grid-row:auto;justify-self:center;margin-bottom:12px}
-}
 /* Header: the combined-assessment offer, marked apart from the other links (teal pill + gold puzzle piece) */
 nav.main .nav-offer a{gap:6px;padding:0 14px 0 12px;min-height:34px;margin-top:3px;border-radius:999px;background:#00796b;color:#fff;box-shadow:0 3px 0 var(--gold)}
 nav.main .nav-offer a:hover,nav.main .nav-offer a.active{background:#005f54;color:#fff}
@@ -2943,7 +2996,7 @@ nav.main .nav-offer svg{width:18px;height:18px;fill:var(--gold);flex:none}
 .ca-pop-pz .piece-tile{width:var(--w);flex:none}
 .ca-pop-pz .piece-tile+.piece-tile{margin-inline-start:calc(var(--w) * -.4)}
 .ca-pop-pz .piece-tile:hover{transform:none}
-.ca-pop-pz .pc{padding:0 20%}
+.ca-pop-pz .pc{padding:0 25%}   /* clear of the next piece's tab (the package's longer names, 2026-12-18) */
 .ca-pop-pz .pc b{font-size:13px}
 .ca-pop-price{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;font-weight:700;color:#4a3d43;margin:0 0 16px}
 .ca-pop-price .ws-age{margin:0;font-size:20px;font-weight:900;padding:8px 16px}
@@ -2955,5 +3008,5 @@ html.anim .ca-pop:not([hidden]) .ca-pop-sheet{animation:caPop .4s cubic-bezier(.
 @keyframes caFade{from{opacity:0}}
 @keyframes caPop{from{opacity:0;transform:translateY(22px) rotate(3deg) scale(.96)}}
 @media (prefers-reduced-motion:reduce){html.anim .ca-pop:not([hidden]) .ca-pop-back,html.anim .ca-pop:not([hidden]) .ca-pop-sheet{animation:none}}
-@media(max-width:520px){ .ca-pop{padding:12px} .ca-pop-sheet{padding:30px 16px 14px;transform:none} .ca-pop-pz{--w:124px} .ca-pop-pz .pc b{font-size:11.5px} .ca-pop-cta .btn{white-space:normal;justify-content:center;text-align:center;flex:1 1 100%} }
+@media(max-width:520px){ .ca-pop{padding:12px} .ca-pop-sheet{padding:30px 16px 14px;transform:none} .ca-pop-pz{--w:124px} .ca-pop-pz .pc{padding:0 26%} .ca-pop-pz .pc b{font-size:11px} .ca-pop-cta .btn{white-space:normal;justify-content:center;text-align:center;flex:1 1 100%} }
 .ca-pop .kicker{padding:0 36px}

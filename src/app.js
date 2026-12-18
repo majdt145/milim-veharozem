@@ -38,7 +38,119 @@
     initForms();
     initNav();
     initOfferPop();
+    initPackageForm();
   });
+
+  /* ===== package questionnaire (combined-assessment.html): Mostafa's form, sent
+     two ways. WhatsApp opens a ready message the parent sends (his page's logic,
+     opened inside the click so no pop-up blocker stops it); email posts to
+     /api/form (formType "package" → Resend). Answers are read from the drawn
+     labels, so both carry the page's own language. The general initForms skips
+     this form: it has no data-form (it would send every radio, ticked or not). */
+  function initPackageForm() {
+    var form = document.getElementById("pk-f");
+    if (!form) return;
+    var WA = "972506571203";
+    var words = {};
+    [].slice.call(form.querySelectorAll(".pk-words [data-k]")).forEach(function (el) {
+      words[el.getAttribute("data-k")] = el.textContent.trim();
+    });
+    function $(id) { return document.getElementById(id); }
+    function txt(el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; }
+    function strip(s) { return s.replace(/\s*\(.*\)$/, ""); }   /* "(… more than one answer)" off a question */
+    function wa(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+
+    /* UTM tags (his page): kept for the session, added to the message only */
+    var utm = {};
+    try {
+      var qs = new URLSearchParams(location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+        var v = qs.get(k); if (v) utm[k] = v;
+      });
+      if (Object.keys(utm).length) sessionStorage.setItem("utm", JSON.stringify(utm));
+      else utm = JSON.parse(sessionStorage.getItem("utm") || "{}");
+    } catch (e) {}
+    var src = Object.keys(utm).map(function (k) { return k.replace("utm_", "") + "=" + utm[k]; }).join("&");
+
+    [].slice.call(document.querySelectorAll("[data-pk-wa]")).forEach(function (a) {
+      a.href = wa(words.msgHi + (src ? "\n(" + words.mSrc + ": " + src + ")" : ""));
+    });
+    var consult = document.querySelector("[data-pk-consult]");
+    if (consult) consult.addEventListener("click", function () { $("pk-purpose").selectedIndex = 4; });  /* his 4th purpose */
+
+    var sep = LANG === "he" ? ", " : "، ";
+    function answers() {
+      var d = $("pk-q8d").value.trim();
+      return [].slice.call(form.querySelectorAll(".pk-q")).map(function (fs) {
+        var key = fs.getAttribute("data-q");
+        var a = [].slice.call(fs.querySelectorAll(".pk-opts input:checked")).map(function (i) {
+          return txt(i.parentNode.querySelector("span"));
+        }).join(sep) || "—";
+        if (key === "q8" && d) a += " (" + d + ")";
+        return { key: key, q: strip(txt(fs.querySelector("legend"))), a: a };
+      });
+    }
+    function show(sel) {
+      [].slice.call(form.querySelectorAll(".done,.err")).forEach(function (el) { el.hidden = true; });
+      if (sel) form.querySelector(sel).hidden = false;
+    }
+    function check() {
+      var err = $("pk-err");
+      var f = { name: $("pk-name").value.trim(), phone: $("pk-phone").value.trim(), city: $("pk-city").value.trim(),
+                grade: $("pk-grade").value, purpose: $("pk-purpose").value };
+      var msg = (!f.name || !f.phone || !f.city || !f.grade || !f.purpose || !$("pk-consent").checked) ? words.err
+              : !/^[0-9+\-\s()]{7,16}$/.test(f.phone) ? words.errPhone : "";
+      err.textContent = msg;
+      err.hidden = !msg;
+      return msg ? null : f;
+    }
+
+    var via = "wa";
+    [].slice.call(form.querySelectorAll("[data-send]")).forEach(function (b) {
+      b.addEventListener("click", function () { via = b.getAttribute("data-send"); });
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var how = (e.submitter && e.submitter.getAttribute("data-send")) || via;
+      via = "wa";   /* Enter in a field = the first button, WhatsApp */
+      show(null);
+      var f = check();
+      if (!f) return;
+      var notes = $("pk-q9").value.trim();
+
+      if (how === "wa") {
+        var m = [words.msgIntro, words.mName + ": " + f.name, words.mPhone + ": " + f.phone, words.mCity + ": " + f.city,
+                 words.mGrade + ": " + f.grade, words.mPurpose + ": " + f.purpose];
+        answers().forEach(function (x) { m.push(x.q + " " + x.a); });
+        if (notes) m.push(strip(txt(form.querySelector('label[for="pk-q9"]'))) + ": " + notes);
+        if (src) m.push(words.mSrc + ": " + src);
+        window.open(wa(m.join("\n")), "_blank", "noopener");
+        return;
+      }
+
+      var fields = { name: f.name, phone: f.phone, city: f.city, grade: f.grade, purpose: f.purpose };
+      answers().forEach(function (x) { fields[x.key] = x.a; });
+      if (notes) fields.q9 = notes;
+      if (src) fields.src = src;
+      var btn = form.querySelector('[data-send="mail"]');
+      var label = btn.innerHTML;
+      btn.disabled = true;
+      btn.setAttribute("aria-busy", "true");
+      btn.textContent = LANG === "ar" ? "جارٍ الإرسال…" : "שולח…";
+      fetch("/api/form", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ formType: "package", lang: LANG, fields: fields,
+                               website: (form.querySelector('input[name="website"]') || {}).value || "" }),
+      })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (data) {
+          if (data.ok) { show(".done"); form.reset(); } else show('.err[data-err="send"]');
+        })
+        .catch(function () { show('.err[data-err="send"]'); })
+        .then(function () { btn.disabled = false; btn.setAttribute("aria-busy", "false"); btn.innerHTML = label; });
+    });
+  }
 
   /* ===== combined-assessment offer pop-up (homepage only). Opens 4 s after
      load, at most once per 7 days per browser; waits for the cookie banner to be
@@ -49,11 +161,12 @@
     try {
       var pop = document.getElementById("ca-pop");
       if (!pop) return;
-      var KEY = "mv-offer-pop", WEEK = 7 * 24 * 60 * 60 * 1000;
+      var KEY = "mv-offer-pop-2", WEEK   /* -2: the package offer (2026-12-18), so visitors who closed the old one see it once */ = 7 * 24 * 60 * 60 * 1000;
       var last = 0;
       try { last = +localStorage.getItem(KEY) || 0; } catch (e) { return; /* no storage → never nag */ }
       if (Date.now() - last < WEEK) return;
       document.body.appendChild(pop);
+      if (LANG === "ar") [].slice.call(pop.querySelectorAll("[data-href-ar]")).forEach(function (a) { a.href = a.getAttribute("data-href-ar"); });
       var sheet = pop.querySelector(".ca-pop-sheet");
       var page = document.querySelector(".aw-page");
       var back = null;

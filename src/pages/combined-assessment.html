@@ -1,16 +1,15 @@
 <!--meta
-title: מילים וחרוזים | אבחון משולב
-title_ar: ميليم وحاروزيم | تشخيص مدمج
-desc: חבילת אבחון פסיכודידקטי, MOXO ו-BRIEF לתלמידי כיתות ב׳ עד י״ב. שיחת התאמה קצרה ללא עלות.
-desc_ar: رزمة تشخيص نفسي-ديداكتي وفحص MOXO واستبيان BRIEF لطلاب الصفوف الثاني حتى الثاني عشر. محادثة ملاءمة قصيرة بلا تكلفة.
+title: מילים וחרוזים | חבילת ההתאמות הלימודיות
+title_ar: ميليم وحاروزيم | رزمة الملاءمات التعليمية
+desc: אבחון מקיף, דוח מקצועי והמלצות ברורות להתאמות לימודיות ובבחינות, לתלמידים מכיתה ב׳ עד י״ב.
+desc_ar: تشخيص نفسي وتربوي، اختبار MOXO، استبيان BRIEF وتقرير مهني شامل مع توصيات للملاءمات التعليمية. للصفوف من الثاني حتى الثاني عشر.
 nav: offer
 -->
-<!-- Combined assessment offer (Mostafa's page in the site's own language).
-     Every visible string is Mostafa's wording; the Arabic is our translation.
-     Built from the site's pieces: homepage confetti + trust chip, the workshops
-     taped paper (photo print, price note, results sheet) and the homepage
-     puzzle pieces, here JOINED because the package is combined. -->
-<section class="phero-puzzle ca-hero" aria-labelledby="ca-headline">
+<!-- Educational-accommodations package (Mostafa's page, 2026-12-18), in the site's own pieces.
+     Every visible string is Mostafa's, Hebrew AND Arabic (generated from his page's text object),
+     except: the consent line's "or by email" addition + the email button label (Majd's OK) and the
+     sent / failed lines (the contact form's own). The form is sent by initPackageForm in app.js. -->
+<section class="phero-puzzle ca-hero pk-hero" aria-labelledby="pk-h1">
   <div class="confetti" aria-hidden="true">
     <i class="cf-dot" style="top:12%;inset-inline-start:2.5%;background:var(--gold)"></i>
     <i class="cf-ring" style="top:89%;inset-inline-start:30%;color:var(--pink)"></i>
@@ -23,64 +22,187 @@ nav: offer
   </div>
   <div class="wrap">
     <div class="ca-copy">
-      <div class="kicker" data-he="אבחון משולב לתלמידי כיתות ב׳ עד י״ב" data-ar="تشخيص مدمج لطلاب الصفوف الثاني حتى الثاني عشر">אבחון משולב לתלמידי כיתות ב׳ עד י״ב</div>
-      <div class="rv-trust">
-        <span class="rv-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-he="שיחת התאמה קצרה ללא עלות · אבחון בעברית ובערבית" data-ar="محادثة ملاءمة قصيرة بلا تكلفة · تشخيص بالعبرية وبالعربية">שיחת התאמה קצרה ללא עלות · אבחון בעברית ובערבית</span></span>
-      </div>
-      <h1 id="ca-headline" data-he="מה באמת מקשה על הילד בלמידה?" data-ar="ما الذي يُصعّب التعلّم على الطفل حقًّا؟">מה באמת מקשה על הילד בלמידה?</h1>
-      <p class="lead" data-he="כששיעורי הבית נמשכים ושניכם מתוסכלים, קשה לדעת מה יעזור. האבחון משלב הערכה של למידה, רגש, קשב והתארגנות, עם המלצות שאפשר ליישם בבית ובכיתה." data-ar="عندما تطول الوظائف البيتية وتشعران كلاكما بالإحباط، يصعب أن تعرفوا ما الذي سيساعد. يجمع التشخيص تقييمًا للتعلّم والمشاعر والانتباه والتنظيم، مع توصيات يمكن تطبيقها في البيت وفي الصف.">כששיעורי הבית נמשכים ושניכם מתוסכלים, קשה לדעת מה יעזור. האבחון משלב הערכה של למידה, רגש, קשב והתארגנות, עם המלצות שאפשר ליישם בבית ובכיתה.</p>
+      <div class="kicker" data-he="חבילת ההתאמות הלימודיות" data-ar="رزمة الملاءمات التعليمية">חבילת ההתאמות הלימודיות</div>
+      <h1 id="pk-h1" data-he="לכל ילד יש יכולות… ולכל ילד יש הזדמנות להצליח" data-ar="لكل طفل قدرات… ولكل طفل فرصة للنجاح">לכל ילד יש יכולות… ולכל ילד יש הזדמנות להצליח</h1>
+      <p class="lead" data-he="אבחון מקיף, דוח מקצועי והמלצות ברורות להתאמות לימודיות ובבחינות, לתלמידים מכיתה ב׳ עד י״ב." data-ar="تشخيص شامل وتقرير مهني وتوصيات واضحة للملاءمات التعليمية وفي الامتحانات، لطلاب الصفوف من الثاني حتى الثاني عشر.">אבחון מקיף, דוח מקצועי והמלצות ברורות להתאמות לימודיות ובבחינות, לתלמידים מכיתה ב׳ עד י״ב.</p>
       <div class="ca-buy">
-        <p class="ws-flyer ws-tint-white ca-price"><span class="ws-tape ws-tape-a" aria-hidden="true"></span><span class="ca-price-name" data-he="חבילת האבחון המשולבת" data-ar="رزمة التشخيص المدمج">חבילת האבחון המשולבת</span><bdi class="ca-price-sum">3,000 ₪</bdi></p>
-        <div class="hero-cta">
-          <a class="btn btn-wa" href="https://wa.me/972506571203?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94%20%D7%9C%D7%92%D7%91%D7%99%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%D7%94%D7%90%D7%91%D7%97%D7%95%D7%9F%20%D7%94%D7%9E%D7%A9%D7%95%D7%9C%D7%91%D7%AA."><svg viewBox="0 0 24 24" aria-hidden="true" style="width:19px;height:19px;fill:currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> <span data-he="שלחו הודעה בוואטסאפ" data-ar="أرسلوا رسالة عبر واتساب">שלחו הודעה בוואטסאפ</span></a>
-          <a class="btn btn-ghost" href="tel:+972506571203" data-he="התקשרו אלינו" data-ar="اتصلوا بنا">התקשרו אלינו</a>
+        <p class="ws-flyer ws-tint-white ca-price"><span class="ws-tape ws-tape-a" aria-hidden="true"></span><span class="ca-price-name" data-he="מחיר החבילה" data-ar="سعر الرزمة">מחיר החבילה</span><bdi class="ca-price-sum" data-he="3,000 ש״ח" data-ar="3,000 شيكل">3,000 ש״ח</bdi><span class="pk-price-note" data-he="כולל את כל רכיבי החבילה" data-ar="يشمل كل مكونات الرزمة">כולל את כל רכיבי החבילה</span></p>
+        <div class="hero-cta pk-cta">
+          <a class="btn btn-wa" data-pk-wa href="https://wa.me/972506571203" target="_blank" rel="noopener"><svg class="pk-wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> <span data-he="כתבו לנו היום" data-ar="راسلونا اليوم">כתבו לנו היום</span></a>
+          <a class="btn btn-ghost" href="#pk-form" data-pk-consult data-he="קבעו ייעוץ ראשוני חינם" data-ar="احجزوا استشارة أولية مجانية">קבעו ייעוץ ראשוני חינם</a>
         </div>
       </div>
     </div>
-    <figure class="ws-flyer ws-tint-white ca-photo">
+    <figure class="ws-flyer ws-tint-white pk-video">
       <span class="ws-tape ws-tape-c" aria-hidden="true"></span>
-      <img src="assets/img/homework.webp" alt="הורה עוזר לילד בשיעורי הבית" data-alt-ar="أحد الوالدين يساعد الطفل في الوظائف البيتية" width="563" height="1000" fetchpriority="high" decoding="async">
+      <video controls playsinline preload="metadata" poster="/assets/video/package-poster.jpg" src="assets/video/package.mp4" width="720" height="1280"></video>
     </figure>
   </div>
 </section>
 
-<section class="ws-board-sec ca-pack" aria-labelledby="ca-details"><div class="wrap">
-  <div class="sec-head">
-    <h2 id="ca-details" data-he="מה כלול בחבילה?" data-ar="ماذا تشمل الرزمة؟">מה כלול בחבילה?</h2>
+<section class="ws-board-sec pk-inc-sec" aria-labelledby="pk-inc-t"><div class="wrap">
+  <div class="pk-refund-wrap"><p class="ws-flyer ws-tint-teal pk-refund"><span class="ws-tape ws-tape-b" aria-hidden="true"></span><span class="ws-ic ic i-teal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span data-he="אפשרות לקבלת החזר כספי או השתתפות בעלויות האבחון דרך ביטוחי בריאות פרטיים וביטוחים משלימים של קופות החולים, בהתאם לתנאי הביטוח והזכאות." data-ar="إمكانية الحصول على استرداد مالي أو مساهمة في تكاليف التشخيص من خلال التأمينات الصحية الخاصة والتأمينات الصحية المكمّلة لصناديق المرضى، وفقًا لشروط التأمين والاستحقاق.">אפשרות לקבלת החזר כספי או השתתפות בעלויות האבחון דרך ביטוחי בריאות פרטיים וביטוחים משלימים של קופות החולים, בהתאם לתנאי הביטוח והזכאות.</span></p></div>
+  <div class="sec-head"><h2 id="pk-inc-t" data-he="מה כוללת החבילה?" data-ar="ماذا تشمل الرزمة؟">מה כוללת החבילה?</h2></div>
+  <ul class="pk-inc">
+    <li class="ws-flyer ws-tint-white"><span class="piece-tile pk-pc" style="color:#00796b"><svg class="piece-bg" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 8 60 8 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg><span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span></span><span data-he="אבחון פסיכולוגי וחינוכי" data-ar="التشخيص النفسي والتربوي">אבחון פסיכולוגי וחינוכי</span></li>
+    <li class="ws-flyer ws-tint-white"><span class="piece-tile pk-pc" style="color:#b04a5b"><svg class="piece-bg" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 8 60 8 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg><span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span></span><span data-he="מבחן קשב וריכוז MOXO" data-ar="اختبار الانتباه والتركيز MOXO">מבחן קשב וריכוז MOXO</span></li>
+    <li class="ws-flyer ws-tint-white"><span class="piece-tile pk-pc" style="color:#8a5e00"><svg class="piece-bg" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 8 60 8 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg><span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg></span></span><span data-he="שאלון תפקודים ניהוליים BRIEF" data-ar="استبيان الوظائف التنفيذية BRIEF">שאלון תפקודים ניהוליים BRIEF</span></li>
+    <li class="ws-flyer ws-tint-white"><span class="piece-tile pk-pc" style="color:#8a3049"><svg class="piece-bg" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 8 60 8 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg><span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></span></span><span data-he="דוח מקצועי מקיף" data-ar="تقرير مهني شامل">דוח מקצועי מקיף</span></li>
+    <li class="ws-flyer ws-tint-white"><span class="piece-tile pk-pc" style="color:#c2540c"><svg class="piece-bg" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 8 60 8 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg><span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span></span><span data-he="המלצות להתאמות לימודיות ובבחינות" data-ar="توصيات للملاءمات التعليمية وفي الامتحانات">המלצות להתאמות לימודיות ובבחינות</span></li>
+    <li class="ws-flyer ws-tint-white"><span class="piece-tile pk-pc" style="color:#00796b"><svg class="piece-bg" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 8 60 8 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg><span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4.5 2 4.5 4.6"/></svg></span></span><span data-he="פגישה להסבר תוצאות האבחון ומתן המלצות להורים" data-ar="جلسة لتوضيح نتائج التشخيص وتقديم التوصيات للأهل">פגישה להסבר תוצאות האבחון ומתן המלצות להורים</span></li>
+  </ul>
+  <p class="pk-who"><span class="rv-chip"><svg class="pk-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-he="לתלמידים מכיתה ב׳ עד י״ב, בכפוף להתאמה מקצועית." data-ar="لطلاب الصفوف من الثاني حتى الثاني عشر، بعد فحص الملاءمة المهنية.">לתלמידים מכיתה ב׳ עד י״ב, בכפוף להתאמה מקצועית.</span></span></p>
+</div></section>
+
+<section class="pk-form-sec" id="pk-form" aria-labelledby="pk-q-t"><div class="wrap">
+  <div class="sec-head"><h2 id="pk-q-t" data-he="שאלון ראשוני לבדיקת התאמת החבילה" data-ar="استبيان أولي لفحص مدى ملاءمة الرزمة">שאלון ראשוני לבדיקת התאמת החבילה</h2><p data-he="מלאו מה שאתם יודעים, ואפשר להשאיר שאלה שאינכם בטוחים בה. אין לציין שם ילד או תעודת זהות ואין לצרף דוחות רפואיים. שאלון זה נועד לאיסוף מידע ראשוני, אינו כלי אבחוני ואינו קובע זכאות להתאמות בבחינות." data-ar="املؤوا ما تعرفونه، ويمكن ترك أي سؤال غير مؤكد. لا تذكروا اسم الطفل أو رقم هويته ولا تُرفقوا تقارير طبية. هذا الاستبيان مخصص لجمع المعلومات الأولية، ولا يُعدّ أداة تشخيصية ولا يحدد استحقاق الملاءمات في الامتحانات.">מלאו מה שאתם יודעים, ואפשר להשאיר שאלה שאינכם בטוחים בה. אין לציין שם ילד או תעודת זהות ואין לצרף דוחות רפואיים. שאלון זה נועד לאיסוף מידע ראשוני, אינו כלי אבחוני ואינו קובע זכאות להתאמות בבחינות.</p></div>
+  <form class="form ws-sheet pk-form" id="pk-f" novalidate>
+    <span class="ws-tape ws-tape-form" aria-hidden="true"></span>
+    <div class="pk-fields">
+      <div><label for="pk-name" data-he="שם ההורה" data-ar="اسم الوالد/ة">שם ההורה</label><input id="pk-name" name="name" type="text" autocomplete="name" required></div>
+      <div><label for="pk-phone" data-he="מספר טלפון" data-ar="رقم الهاتف">מספר טלפון</label><input id="pk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></div>
+      <div><label for="pk-city" data-he="יישוב מגורים" data-ar="مكان السكن">יישוב מגורים</label><input id="pk-city" name="city" type="text" autocomplete="address-level2" required></div>
+      <div><label for="pk-grade" data-he="כיתה" data-ar="الصف">כיתה</label><select id="pk-grade" name="grade" required><option value="" data-he="בחרו כיתה" data-ar="اختاروا الصف">בחרו כיתה</option><option data-he="כיתה ב׳" data-ar="الصف الثاني">כיתה ב׳</option><option data-he="כיתה ג׳" data-ar="الصف الثالث">כיתה ג׳</option><option data-he="כיתה ד׳" data-ar="الصف الرابع">כיתה ד׳</option><option data-he="כיתה ה׳" data-ar="الصف الخامس">כיתה ה׳</option><option data-he="כיתה ו׳" data-ar="الصف السادس">כיתה ו׳</option><option data-he="כיתה ז׳" data-ar="الصف السابع">כיתה ז׳</option><option data-he="כיתה ח׳" data-ar="الصف الثامن">כיתה ח׳</option><option data-he="כיתה ט׳" data-ar="الصف التاسع">כיתה ט׳</option><option data-he="כיתה י׳" data-ar="الصف العاشر">כיתה י׳</option><option data-he="כיתה י״א" data-ar="الصف الحادي عشر">כיתה י״א</option><option data-he="כיתה י״ב" data-ar="الصف الثاني عشر">כיתה י״ב</option></select></div>
+      <div class="pk-wide"><label for="pk-purpose" data-he="מטרת הפנייה" data-ar="سبب التواصل">מטרת הפנייה</label><select id="pk-purpose" name="purpose" required><option value="" data-he="בחרו מטרת פנייה" data-ar="اختاروا سبب التواصل">בחרו מטרת פנייה</option><option data-he="יצירת קשר וקבלת מידע" data-ar="التواصل معنا والحصول على معلومات">יצירת קשר וקבלת מידע</option><option data-he="בירור לגבי התאמות לימודיות" data-ar="استفسار عن الملاءمات التعليمية">בירור לגבי התאמות לימודיות</option><option data-he="בירור החזרים מביטוחים" data-ar="استفسار عن استرداد التأمينات">בירור החזרים מביטוחים</option><option data-he="קביעת ייעוץ ראשוני חינם" data-ar="حجز استشارة أولية مجانية">קביעת ייעוץ ראשוני חינם</option></select></div>
+    </div>
+    <fieldset class="pk-q" data-q="q1">
+      <legend data-he="מהם הקשיים העיקריים שהתלמיד חווה? (אפשר לבחור יותר מתשובה אחת)" data-ar="ما هي الصعوبات الأساسية التي يواجهها الطالب؟ (يمكن اختيار أكثر من إجابة)">מהם הקשיים העיקריים שהתלמיד חווה? (אפשר לבחור יותר מתשובה אחת)</legend>
+      <div class="pk-opts">
+        <label class="pk-opt"><input type="checkbox" name="q1"><span data-he="קשיים בקריאה" data-ar="صعوبات في القراءة">קשיים בקריאה</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q1"><span data-he="קשיים בכתיבה ובכתיב" data-ar="صعوبات في الكتابة والإملاء">קשיים בכתיבה ובכתיב</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q1"><span data-he="קשיים בהבנת הנקרא" data-ar="صعوبات في فهم المقروء">קשיים בהבנת הנקרא</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q1"><span data-he="קשיים בחשבון ובמתמטיקה" data-ar="صعوبات في الحساب والرياضيات">קשיים בחשבון ובמתמטיקה</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q1"><span data-he="קשיים בקשב ובריכוז" data-ar="صعوبات في الانتباه والتركيز">קשיים בקשב ובריכוז</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q1"><span data-he="קשיים בארגון ובתכנון" data-ar="صعوبات في التنظيم والتخطيط">קשיים בארגון ובתכנון</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q1"><span data-he="קשיים בהכנת שיעורי בית" data-ar="صعوبات في إنجاز الواجبات">קשיים בהכנת שיעורי בית</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q1"><span data-he="קשיים בבחינות" data-ar="صعوبات في الامتحانات">קשיים בבחינות</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="pk-q" data-q="q2">
+      <legend data-he="מאז מתי התלמיד חווה קשיים אלה?" data-ar="منذ متى يواجه الطالب هذه الصعوبات؟">מאז מתי התלמיד חווה קשיים אלה?</legend>
+      <div class="pk-opts">
+        <label class="pk-opt"><input type="radio" name="q2"><span data-he="מתחילת בית הספר היסודי" data-ar="منذ بداية المرحلة الابتدائية">מתחילת בית הספר היסודי</span></label>
+        <label class="pk-opt"><input type="radio" name="q2"><span data-he="מאז השנה שעברה" data-ar="منذ العام الدراسي الماضي">מאז השנה שעברה</span></label>
+        <label class="pk-opt"><input type="radio" name="q2"><span data-he="במהלך שנת הלימודים הנוכחית" data-ar="خلال العام الدراسي الحالي">במהלך שנת הלימודים הנוכחית</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="pk-q" data-q="q3">
+      <legend data-he="האם הציונים של התלמיד תואמים את המאמץ שהוא משקיע בלימודים?" data-ar="هل تتناسب علامات الطالب مع الجهد الذي يبذله في الدراسة؟">האם הציונים של התלמיד תואמים את המאמץ שהוא משקיע בלימודים?</legend>
+      <div class="pk-opts">
+        <label class="pk-opt"><input type="radio" name="q3"><span data-he="כן" data-ar="نعم">כן</span></label>
+        <label class="pk-opt"><input type="radio" name="q3"><span data-he="לפעמים" data-ar="أحيانًا">לפעמים</span></label>
+        <label class="pk-opt"><input type="radio" name="q3"><span data-he="לא" data-ar="لا">לא</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="pk-q" data-q="q4">
+      <legend data-he="האם התלמיד מתקשה לסיים בחינות בזמן?" data-ar="هل يواجه الطالب صعوبة في إنهاء الامتحانات خلال الوقت المحدد؟">האם התלמיד מתקשה לסיים בחינות בזמן?</legend>
+      <div class="pk-opts">
+        <label class="pk-opt"><input type="radio" name="q4"><span data-he="כן" data-ar="نعم">כן</span></label>
+        <label class="pk-opt"><input type="radio" name="q4"><span data-he="לפעמים" data-ar="أحيانًا">לפעמים</span></label>
+        <label class="pk-opt"><input type="radio" name="q4"><span data-he="לא" data-ar="لا">לא</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="pk-q" data-q="q5">
+      <legend data-he="האם התלמיד עבר אבחון או הערכה מקצועית בעבר? (אפשר לבחור יותר מתשובה אחת)" data-ar="هل سبق أن خضع الطالب لتشخيص أو تقييم مهني؟ (يمكن اختيار أكثر من إجابة)">האם התלמיד עבר אבחון או הערכה מקצועית בעבר? (אפשר לבחור יותר מתשובה אחת)</legend>
+      <div class="pk-opts">
+        <label class="pk-opt"><input type="checkbox" name="q5"><span data-he="אבחון חינוכי" data-ar="تشخيص تربوي">אבחון חינוכי</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q5"><span data-he="אבחון פסיכולוגי וחינוכי" data-ar="تشخيص نفسي وتربوي">אבחון פסיכולוגי וחינוכי</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q5"><span data-he="מבחן קשב וריכוז" data-ar="اختبار الانتباه والتركيز">מבחן קשב וריכוז</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q5"><span data-he="הערכה אחרת" data-ar="تقييم آخر">הערכה אחרת</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q5"><span data-he="לא עבר הערכה קודמת" data-ar="لم يخضع لأي تقييم سابق">לא עבר הערכה קודמת</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="pk-q" data-q="q6">
+      <legend data-he="האם בית הספר המליץ על אבחון?" data-ar="هل أوصت المدرسة بإجراء تشخيص؟">האם בית הספר המליץ על אבחון?</legend>
+      <div class="pk-opts">
+        <label class="pk-opt"><input type="radio" name="q6"><span data-he="כן" data-ar="نعم">כן</span></label>
+        <label class="pk-opt"><input type="radio" name="q6"><span data-he="לא" data-ar="لا">לא</span></label>
+        <label class="pk-opt"><input type="radio" name="q6"><span data-he="אנחנו עדיין בהתייעצות עם בית הספר" data-ar="ما زلنا في مرحلة الاستشارة مع المدرسة">אנחנו עדיין בהתייעצות עם בית הספר</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="pk-q" data-q="q7">
+      <legend data-he="מהי מטרת ההערכה העיקרית? (אפשר לבחור יותר מתשובה אחת)" data-ar="ما هو الهدف الأساسي من التقييم؟ (يمكن اختيار أكثر من إجابة)">מהי מטרת ההערכה העיקרית? (אפשר לבחור יותר מתשובה אחת)</legend>
+      <div class="pk-opts">
+        <label class="pk-opt"><input type="checkbox" name="q7"><span data-he="להבין את סיבות הקשיים הלימודיים" data-ar="فهم أسباب الصعوبات التعليمية">להבין את סיבות הקשיים הלימודיים</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q7"><span data-he="לזהות חוזקות וצרכים של התלמיד" data-ar="تحديد نقاط القوة واحتياجات الطالب">לזהות חוזקות וצרכים של התלמיד</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q7"><span data-he="לבדוק צורך בהתאמות בבחינות" data-ar="فحص الحاجة إلى ملاءمات في الامتحانات">לבדוק צורך בהתאמות בבחינות</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q7"><span data-he="לקבל המלצות לבית הספר ולהורים" data-ar="الحصول على توصيات للمدرسة والأهل">לקבל המלצות לבית הספר ולהורים</span></label>
+        <label class="pk-opt"><input type="checkbox" name="q7"><span data-he="לקבוע את סוג התמיכה הלימודית המתאימה" data-ar="تحديد نوع الدعم التعليمي المناسب">לקבוע את סוג התמיכה הלימודית המתאימה</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="pk-q" data-q="q8">
+      <legend data-he="האם התלמיד מקבל כיום תמיכה לימודית או טיפולית?" data-ar="هل يحصل الطالب حاليًا على دعم تعليمي أو علاجي؟">האם התלמיד מקבל כיום תמיכה לימודית או טיפולית?</legend>
+      <div class="pk-opts">
+        <label class="pk-opt"><input type="radio" name="q8"><span data-he="כן" data-ar="نعم">כן</span></label>
+        <label class="pk-opt"><input type="radio" name="q8"><span data-he="לא" data-ar="لا">לא</span></label>
+      </div>
+      <label for="pk-q8d" class="pk-sub" data-he="פרטים (לא חובה)" data-ar="تفاصيل (اختياري)">פרטים (לא חובה)</label><input id="pk-q8d" name="q8d" type="text" maxlength="120">
+    </fieldset>
+    <label for="pk-q9" data-he="הערות נוספות מההורים (לא חובה)" data-ar="ملاحظات إضافية من الأهل (اختياري)">הערות נוספות מההורים (לא חובה)</label><textarea id="pk-q9" name="q9" maxlength="400" rows="3"></textarea>
+    <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="pk-hp">
+    <label class="pk-consent"><input type="checkbox" id="pk-consent" required><span><span data-he="אני מסכים/ה לשלוח את הפרטים ותשובות השאלון לחברת &lt;span lang=&quot;he&quot;&gt;מילים וחרוזים בע״מ&lt;/span&gt; בהודעת וואטסאפ מוכנה שאשלח בעצמי או בדוא״ל דרך האתר, לצורך יצירת קשר בנוגע לשירות." data-ar="أوافق على إرسال التفاصيل وإجابات الاستبيان لشركة &lt;span lang=&quot;he&quot;&gt;מילים וחרוזים בע״מ&lt;/span&gt; عبر رسالة واتساب جاهزة أرسلها بنفسي أو عبر البريد الإلكتروني من الموقع، لغرض التواصل بشأن الخدمة.">אני מסכים/ה לשלוח את הפרטים ותשובות השאלון לחברת <span lang="he">מילים וחרוזים בע״מ</span> בהודעת וואטסאפ מוכנה שאשלח בעצמי או בדוא״ל דרך האתר, לצורך יצירת קשר בנוגע לשירות.</span> <a href="privacy.html" target="_blank" rel="noopener" data-he="מדיניות הפרטיות" data-ar="سياسة الخصوصية">מדיניות הפרטיות</a></span></label>
+    <p class="micro pk-err" id="pk-err" role="alert" hidden></p>
+    <div class="pk-send">
+      <button class="btn btn-wa" type="submit" data-send="wa"><svg class="pk-wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> <span data-he="פתחו וואטסאפ ושלחו" data-ar="افتحوا واتساب وأرسلوا">פתחו וואטסאפ ושלחו</span></button>
+      <button class="btn btn-gold" type="submit" data-send="mail"><svg class="pk-mail-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg> <span data-he="שלחו בדוא״ל" data-ar="أرسلوا عبر البريد الإلكتروني">שלחו בדוא״ל</span></button>
+    </div>
+    <div class="micro done" hidden role="status" data-he="✓ תודה! קיבלנו את הפנייה ונחזור אליכם בהקדם." data-ar="✓ شكرًا! استلمنا طلبكم وسنعود إليكم قريبًا.">✓ תודה! קיבלנו את הפנייה ונחזור אליכם בהקדם.</div>
+    <div class="micro err" data-err="send" hidden role="alert" data-he="✕ השליחה נכשלה. נסו שוב, או פנו אלינו בוואטסאפ / בטלפון." data-ar="✕ فشل الإرسال. حاولوا مجددًا أو تواصلوا عبر واتساب / الهاتف.">✕ השליחה נכשלה. נסו שוב, או פנו אלינו בוואטסאפ / בטלפון.</div>
+    <div class="pk-words" hidden>
+      <span data-k="msgHi" data-he="שלום, אשמח לברר לגבי חבילת ההתאמות הלימודיות." data-ar="مرحبًا، أرغب في الاستفسار عن رزمة الملاءمات التعليمية.">שלום, אשמח לברר לגבי חבילת ההתאמות הלימודיות.</span>
+      <span data-k="msgIntro" data-he="שלום, אני משאיר/ה פרטים לגבי חבילת ההתאמות הלימודיות:" data-ar="مرحبًا، أترك تفاصيلي بخصوص رزمة الملاءمات التعليمية:">שלום, אני משאיר/ה פרטים לגבי חבילת ההתאמות הלימודיות:</span>
+      <span data-k="mName" data-he="שם" data-ar="الاسم">שם</span>
+      <span data-k="mPhone" data-he="טלפון" data-ar="الهاتف">טלפון</span>
+      <span data-k="mCity" data-he="יישוב" data-ar="مكان السكن">יישוב</span>
+      <span data-k="mGrade" data-he="כיתה" data-ar="الصف">כיתה</span>
+      <span data-k="mPurpose" data-he="מטרת הפנייה" data-ar="سبب التواصل">מטרת הפנייה</span>
+      <span data-k="mSrc" data-he="מקור" data-ar="المصدر">מקור</span>
+      <span data-k="err" data-he="יש למלא את כל השדות ולאשר את ההסכמה." data-ar="يرجى تعبئة جميع الحقول وتأكيد الموافقة.">יש למלא את כל השדות ולאשר את ההסכמה.</span>
+      <span data-k="errPhone" data-he="מספר הטלפון אינו תקין." data-ar="رقم الهاتف غير صحيح.">מספר הטלפון אינו תקין.</span>
+    </div>
+  </form>
+</div></section>
+
+<section class="steps pk-steps" aria-labelledby="pk-st-t"><div class="wrap">
+  <div class="sec-head"><h2 id="pk-st-t" data-he="איך התהליך מתנהל?" data-ar="كيف تسير العملية؟">איך התהליך מתנהל?</h2></div>
+  <ol class="journey pk-journey">
+    <li class="jstep" style="--c:var(--teal-d);--t:#d9f3ef">
+      <div class="jnode"><span class="jbadge" aria-hidden="true">1</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg></div>
+      <h3 data-he="ייעוץ ראשוני חינם" data-ar="استشارة أولية مجانية">ייעוץ ראשוני חינם</h3>
+      <p data-he="מקשיבים לכם ובודקים אם החבילה מתאימה לילד." data-ar="نستمع إليكم ونفحص ملاءمة الرزمة لطفلكم.">מקשיבים לכם ובודקים אם החבילה מתאימה לילד.</p>
+    </li>
+    <li class="jstep" style="--c:#c85a6b;--t:#fde3e7">
+      <div class="jnode"><span class="jbadge" aria-hidden="true">2</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.7" y2="16.7"/></svg></div>
+      <h3 data-he="הערכה" data-ar="التقييم">הערכה</h3>
+      <p data-he="אבחון פסיכולוגי וחינוכי, מבחן MOXO ושאלון BRIEF." data-ar="التشخيص النفسي والتربوي، اختبار MOXO واستبيان BRIEF.">אבחון פסיכולוגי וחינוכי, מבחן MOXO ושאלון BRIEF.</p>
+    </li>
+    <li class="jstep" style="--c:#b07a00;--t:#fdeccc">
+      <div class="jnode"><span class="jbadge" aria-hidden="true">3</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></div>
+      <h3 data-he="דוח מקצועי מקיף" data-ar="تقرير مهني شامل">דוח מקצועי מקיף</h3>
+      <p data-he="מסכם את התוצאות, החוזקות והקשיים." data-ar="يلخّص النتائج ونقاط القوة والصعوبات.">מסכם את התוצאות, החוזקות והקשיים.</p>
+    </li>
+    <li class="jstep" style="--c:#8a3049;--t:#f6dde4">
+      <div class="jnode"><span class="jbadge" aria-hidden="true">4</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4.5 2 4.5 4.6"/></svg></div>
+      <h3 data-he="פגישת הסבר תוצאות" data-ar="جلسة توضيح النتائج">פגישת הסבר תוצאות</h3>
+      <p data-he="מסבירים להורים את התוצאות ונותנים המלצות להתאמות לימודיות ובבחינות." data-ar="نشرح النتائج للأهل ونقدّم التوصيات للملاءمات التعليمية وفي الامتحانات.">מסבירים להורים את התוצאות ונותנים המלצות להתאמות לימודיות ובבחינות.</p>
+    </li>
+  </ol>
+</div></section>
+
+<section class="ws-board-sec pk-faq-sec" aria-labelledby="pk-fq-t"><div class="wrap">
+  <div class="sec-head"><h2 id="pk-fq-t" data-he="שאלות נפוצות" data-ar="أسئلة شائعة">שאלות נפוצות</h2></div>
+  <div class="pk-faq">
+    <details class="ws-flyer ws-tint-white"><summary data-he="האם החבילה מתאימה לכל תלמיד?" data-ar="هل الرزمة مناسبة لكل طالب؟">האם החבילה מתאימה לכל תלמיד?</summary><p data-he="ההתאמה נקבעת אחרי ייעוץ ראשוני עם הצוות." data-ar="تُحدَّد ملاءمة الرزمة بعد استشارة أولية مع الطاقم.">ההתאמה נקבעת אחרי ייעוץ ראשוני עם הצוות.</p></details>
+    <details class="ws-flyer ws-tint-cream"><summary data-he="האם החבילה מבטיחה קבלת התאמות בבחינות?" data-ar="هل تضمن الرزمة الحصول على ملاءمات في الامتحانات؟">האם החבילה מבטיחה קבלת התאמות בבחינות?</summary><p data-he="לא. ניתנות המלצות מקצועיות לפי התוצאות, והאישור כפוף לגורמים המוסמכים." data-ar="لا. تُقدَّم توصيات مهنية وفق النتائج، وتخضع المصادقة للجهات المخوّلة.">לא. ניתנות המלצות מקצועיות לפי התוצאות, והאישור כפוף לגורמים המוסמכים.</p></details>
+    <details class="ws-flyer ws-tint-white"><summary data-he="אפשר לקבל החזר מהביטוח?" data-ar="هل يمكن الحصول على استرداد من التأمين؟">אפשר לקבל החזר מהביטוח?</summary><p data-he="אפשר לברר החזר כספי או השתתפות דרך ביטוחי בריאות פרטיים וביטוחים משלימים של קופות החולים, בהתאם לתנאי הביטוח והזכאות." data-ar="يمكن الاستفسار عن استرداد مالي أو مساهمة عبر التأمينات الصحية الخاصة والمكمّلة لصناديق المرضى، وفقًا لشروط التأمين والاستحقاق.">אפשר לברר החזר כספי או השתתפות דרך ביטוחי בריאות פרטיים וביטוחים משלימים של קופות החולים, בהתאם לתנאי הביטוח והזכאות.</p></details>
+    <details class="ws-flyer ws-tint-cream"><summary data-he="איך יוצרים קשר?" data-ar="كيف أتواصل معكم؟">איך יוצרים קשר?</summary><p data-he="בוואטסאפ במספר &lt;bdi dir=&quot;ltr&quot;&gt;050-657-1203&lt;/bdi&gt;." data-ar="عبر واتساب على الرقم &lt;bdi dir=&quot;ltr&quot;&gt;050-657-1203&lt;/bdi&gt;.">בוואטסאפ במספר <bdi dir="ltr">050-657-1203</bdi>.</p></details>
   </div>
-  <!-- three puzzle pieces that click together: a row on wide screens
-       (tab on the left side into the next piece's hole), a column on phones -->
-  <div class="ca-puzzle">
-    <div class="ca-part">
-      <div class="piece-tile" style="color:#00796b">
-        <svg class="piece-bg ca-row" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 32 60 32 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg>
-        <svg class="piece-bg ca-col" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 8 60 8 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 Z"/></svg>
-        <span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><b data-he="אבחון פסיכודידקטי" data-ar="تشخيص نفسي-ديداكتي">אבחון פסיכודידקטי</b></span>
-      </div>
-      <p data-he="הערכה של מיומנויות למידה ושל ההיבטים הרגשיים הקשורים ללמידה." data-ar="تقييم لمهارات التعلّم وللجوانب العاطفية المرتبطة بالتعلّم.">הערכה של מיומנויות למידה ושל ההיבטים הרגשיים הקשורים ללמידה.</p>
-    </div>
-    <div class="ca-part">
-      <div class="piece-tile" style="color:#b04a5b">
-        <svg class="piece-bg ca-row" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 8 60 8 60 20 L80 20 L80 40 C68 40 68 60 80 60 L80 80 L60 80 C60 68 40 68 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg>
-        <svg class="piece-bg ca-col" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 32 60 32 60 20 L80 20 L80 80 L60 80 C60 92 40 92 40 80 L20 80 Z"/></svg>
-        <span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><b data-he="בדיקת MOXO" data-ar="فحص MOXO">בדיקת MOXO</b></span>
-      </div>
-      <p data-he="בדיקה ממוחשבת המסייעת בבירור קשב." data-ar="فحص محوسب يساعد في استيضاح الانتباه.">בדיקה ממוחשבת המסייעת בבירור קשב.</p>
-    </div>
-    <div class="ca-part">
-      <div class="piece-tile" style="color:#8a5e00">
-        <svg class="piece-bg ca-row" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 32 60 32 60 20 L80 20 L80 40 C68 40 68 60 80 60 L80 80 L60 80 C60 92 40 92 40 80 L20 80 L20 60 C8 60 8 40 20 40 Z"/></svg>
-        <svg class="piece-bg ca-col" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 20 L40 20 C40 32 60 32 60 20 L80 20 L80 40 C92 40 92 60 80 60 L80 80 L60 80 C60 68 40 68 40 80 L20 80 Z"/></svg>
-        <span class="pc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg><b data-he="שאלון BRIEF" data-ar="استبيان BRIEF">שאלון BRIEF</b></span>
-      </div>
-      <p data-he="הערכה של תפקודים ניהוליים בשגרה, כמו התארגנות ותכנון משימות." data-ar="تقييم للوظائف التنفيذية في الحياة اليومية، مثل التنظيم وتخطيط المهام.">הערכה של תפקודים ניהוליים בשגרה, כמו התארגנות ותכנון משימות.</p>
-    </div>
-  </div>
-  <!-- what you get at the end: a written report, so a taped paper sheet -->
-  <article class="ws-flyer ws-tint-white ca-result">
-    <span class="ws-tape ws-tape-b" aria-hidden="true"></span>
-    <div class="ws-ic ic i-teal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></div>
-    <h3 data-he="מה מקבלים בסיום?" data-ar="ماذا تحصلون في النهاية؟">מה מקבלים בסיום?</h3>
-    <p data-he="דוח מסכם ופגישת משוב שבה הצוות מסביר את הממצאים ונותן המלצות מעשיות לבית ולבית הספר." data-ar="تقرير ملخّص ولقاء تغذية راجعة يشرح فيه الطاقم النتائج ويقدّم توصيات عملية للبيت وللمدرسة.">דוח מסכם ופגישת משוב שבה הצוות מסביר את הממצאים ונותן המלצות מעשיות לבית ולבית הספר.</p>
-  </article>
+</div></section>
+
+<section class="pk-disc"><div class="wrap">
+  <ul>
+    <li data-he="השאלון אינו כלי אבחוני." data-ar="هذا الاستبيان ليس أداة تشخيصية.">השאלון אינו כלי אבחוני.</li>
+    <li data-he="ההמלצות להתאמות כפופות לאישור הגורמים המוסמכים." data-ar="التوصيات للملاءمات التعليمية خاضعة لموافقة الجهات المخوّلة.">ההמלצות להתאמות כפופות לאישור הגורמים המוסמכים.</li>
+    <li data-he="החזרים כספיים כפופים לתנאי הביטוח והזכאות." data-ar="الاستردادات المالية خاضعة لشروط التأمين والاستحقاق.">החזרים כספיים כפופים לתנאי הביטוח והזכאות.</li>
+  </ul>
 </div></section>

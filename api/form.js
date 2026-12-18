@@ -14,6 +14,7 @@ const SUBJECTS = {
   callback: (f) => `פנייה חדשה מהאתר — ${f.name} (${f.branch || "לא צוין סניף"})`,
   workshop: (f) => `בקשת סדנה — ${f.name}`,
   job: (f) => `מועמדות: ${f.position || "לא צוין תפקיד"} — ${f.name}`,
+  package: (f) => `שאלון חבילת ההתאמות הלימודיות — ${f.name}`,
 };
 
 const FIELD_LABELS = {
@@ -23,6 +24,21 @@ const FIELD_LABELS = {
   message: "הודעה",
   position: "תפקיד",
   email: "דוא״ל",
+  // package questionnaire (combined-assessment.html): Mostafa's own Hebrew
+  // wording; the answers come in the parent's language (Hebrew or Arabic)
+  city: "יישוב מגורים",
+  grade: "כיתה",
+  purpose: "מטרת הפנייה",
+  q1: "מהם הקשיים העיקריים שהתלמיד חווה?",
+  q2: "מאז מתי התלמיד חווה קשיים אלה?",
+  q3: "האם הציונים של התלמיד תואמים את המאמץ שהוא משקיע בלימודים?",
+  q4: "האם התלמיד מתקשה לסיים בחינות בזמן?",
+  q5: "האם התלמיד עבר אבחון או הערכה מקצועית בעבר?",
+  q6: "האם בית הספר המליץ על אבחון?",
+  q7: "מהי מטרת ההערכה העיקרית?",
+  q8: "האם התלמיד מקבל כיום תמיכה לימודית או טיפולית?",
+  q9: "הערות נוספות מההורים",
+  src: "מקור",
 };
 
 function esc(s) {
@@ -38,7 +54,7 @@ function renderHtml(formType, fields, lang) {
       `<tr><td style="padding:6px 10px;font-weight:bold;white-space:nowrap">${FIELD_LABELS[k]}</td>` +
       `<td style="padding:6px 10px">${esc(v)}</td></tr>`)
     .join("");
-  const typeLine = { callback: "טופס חזרו אליי", workshop: "טופס בקשת סדנה", job: "טופס מועמדות (דרושים)" }[formType];
+  const typeLine = { callback: "טופס חזרו אליי", workshop: "טופס בקשת סדנה", job: "טופס מועמדות (דרושים)", package: "שאלון חבילת ההתאמות הלימודיות" }[formType];
   return `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#34282f">
     <p><b>${typeLine}</b> · שפת הגולש: ${lang === "ar" ? "ערבית" : "עברית"}</p>
     <table style="border-collapse:collapse;background:#faf5ef;border-radius:8px">${rows}</table>
