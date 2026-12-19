@@ -50,9 +50,13 @@ function esc(s) {
 function renderHtml(formType, fields, lang) {
   const rows = Object.entries(fields)
     .filter(([k, v]) => v && FIELD_LABELS[k])
-    .map(([k, v]) =>
-      `<tr><td style="padding:6px 10px;font-weight:bold;white-space:nowrap">${FIELD_LABELS[k]}</td>` +
-      `<td style="padding:6px 10px">${esc(v)}</td></tr>`)
+    .map(([k, v]) => /^q\d$/.test(k)
+      // questionnaire rows: the question is a long sentence, so it sits above its
+      // answer across the full width (as a nowrap label it pushed every answer
+      // off a phone screen, 2026-12-18)
+      ? `<tr><td colspan="2" style="padding:6px 10px"><b>${FIELD_LABELS[k]}</b><br>${esc(v)}</td></tr>`
+      : `<tr><td style="padding:6px 10px;font-weight:bold;white-space:nowrap">${FIELD_LABELS[k]}</td>` +
+        `<td style="padding:6px 10px">${esc(v)}</td></tr>`)
     .join("");
   const typeLine = { callback: "טופס חזרו אליי", workshop: "טופס בקשת סדנה", job: "טופס מועמדות (דרושים)", package: "שאלון חבילת ההתאמות הלימודיות" }[formType];
   return `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;color:#34282f">
